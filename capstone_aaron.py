@@ -11,6 +11,8 @@ Business Questions:
 AI Disclosure: AI used to look up pandas and matloblib syntax
 """
 import pandas as pd 
+import matplotlib.pyplot as plt
+import seaborn as sns
 
 # ── 1. LOAD ───────────────────────────────────────────────────
 DATA_FILE = "data/capstone_finance.csv"
@@ -30,6 +32,8 @@ print(df.describe())
 # Some are all caps, arent capitaized at all, and even spelt incorrectly.
 
 # ── 2. CLEAN ──────────────────────────────────────────────────
+#Making columns standardized so that they are easier to work with.
+df.columns = df.columns.str.lower().str.replace(" ", "_")
 
 
 # ── 3. DERIVED COLUMNS ────────────────────────────────────────
@@ -39,6 +43,12 @@ print(df.describe())
 
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
+
+
+# ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
+
+
+# ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 
 
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
