@@ -33,12 +33,17 @@ print(df.describe())
 
 # ── 2. CLEAN ──────────────────────────────────────────────────
 
-# Making columns standardized so that they are easier to work with.
+# Made the column names consistent so that they are easier to work with.
 df.columns = df.columns.str.lower().str.replace(" ", "_")
 print(df.columns)
 
-# Get rid of sections that are missing data
 
+# Changing missing data in regions to Unidentified.
+# Reason: So that we don't lose important info
+# by dropping the entire row because a value is missing.
+df["region"] = df["region"].fillna("Unidentified")
+print(df["region"].value_counts())
+print(df.isnull().sum())
 
 # ── 3. DERIVED COLUMNS ────────────────────────────────────────
 
