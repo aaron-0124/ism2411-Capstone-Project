@@ -94,9 +94,61 @@ print(df.groupby("region")["profit"].sum().sort_values(ascending=False))
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 
+# Which industry has the highest average loan amount, 
+# and what is the average profit for that industry?
+
+#Calculating the average loan amount and profit by industry.
+question1 = df.groupby("industry")[["loan_amount", "profit"]].mean().reset_index()
+question1 = question1.sort_values(by="loan_amount", ascending=False)
+
+print ("\nBusiness Question 1:")
+print(question1.round(2))
+
+# Creating two bar charts to compare the average loan amount and average profit by industry.
+plt.figure(figsize=(14, 6))
+
+# Average loan amount chart
+plt.subplot(1, 2, 1)
+plt.bar(question1["industry"], question1["loan_amount"], color="blue")
+plt.title("Average Loan Amount", fontsize=15, fontweight="bold")
+plt.xlabel("Industry")
+plt.ylabel("Average Loan Amount ($)")
+plt.ylim(95000, 110000)
+plt.xticks(rotation=30, ha="right")
+
+# Average profit chart
+plt.subplot(1, 2, 2)
+plt.bar(question1["industry"], question1["profit"], color="red")
+plt.title("Average Profit by Industry", fontsize=15, fontweight="bold")
+plt.xlabel("Industry")
+plt.ylabel("Average Profit ($)")
+plt.xticks(rotation=30, ha="right")
+
+plt.tight_layout()
+plt.savefig("charts/question1.png", dpi=150)
+plt.show()
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
 
+# How does the interest rate of a loan 
+# relate to its default rate?
+
+# Calculating the percentage of defaulted loans for each of the einsteresr rate ranges.
+question2 = df.groupby("interest_range", observed=True)["is_default"].mean().reset_index()
+question2["is_default"] = question2["is_default"] * 100
+
+print ("\nBusiness Question 2:")
+print(question2.round(2))
+
+# Comparing the loan default rates based on the interest ranges.
+plt.figure(figsize=(10, 5))
+plt.bar(question2["interest_range"], question2["is_default"], color="steelblue")
+plt.title("Loan Default Rate by Interest Rate Range")
+plt.xlabel("Interest Rate Range (%)")
+plt.ylabel("Loan Default Rate (%)")
+plt.tight_layout()
+plt.savefig("charts/question2.png", dpi=150)
+plt.show()
 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 
