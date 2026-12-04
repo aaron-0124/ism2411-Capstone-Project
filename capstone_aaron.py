@@ -4,9 +4,9 @@ Author: Aaron Nguyen
 Date:
 
 Business Questions:
- 1.
- 2.
- 3.
+ 1. Which industry has the highest average loan amount, and what is the average profit for that industry?
+ 2. Does a business's credit score relate to its loan status?
+ 3. Which region brings in the most profit for the bank?
 
 AI Disclosure: AI used to look up pandas and matloblib syntax
 """
@@ -32,8 +32,12 @@ print(df.describe())
 # Some are all caps, arent capitaized at all, and even spelt incorrectly.
 
 # ── 2. CLEAN ──────────────────────────────────────────────────
-#Making columns standardized so that they are easier to work with.
+
+# Making columns standardized so that they are easier to work with.
 df.columns = df.columns.str.lower().str.replace(" ", "_")
+print(df.columns)
+
+# Get rid of sections that are missing data
 
 
 # ── 3. DERIVED COLUMNS ────────────────────────────────────────
