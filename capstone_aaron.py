@@ -69,6 +69,8 @@ df["industry"] = df["industry"].replace({
     "Constrction": "Construction",
 })
 
+# Removing duplicates from the dataset so that when analyzed they don't appear more than once. 
+df = df.drop_duplicates()
 
 # ── 3. DERIVED COLUMNS ────────────────────────────────────────
 
