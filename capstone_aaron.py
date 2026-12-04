@@ -5,7 +5,7 @@ Date:
 
 Business Questions:
  1. Which industry has the highest average loan amount, and what is the average profit for that industry?
- 2. How does the interest rate of a relate to its default rate?
+ 2. How does the interest rate of a loan relate to its default rate?
  3. Which region brings in the most total profit for the bank?
 
 AI Disclosure: AI used to look up pandas and matloblib syntax
