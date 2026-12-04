@@ -71,6 +71,7 @@ df["industry"] = df["industry"].replace({
 df = df.drop_duplicates()
 
 # ── 3. DERIVED COLUMNS ────────────────────────────────────────
+
 # Calculate the profit margin as a percentage from the original loan amount.
 df["profit_percentage"] = (df["profit"] / df["loan_amount"]) * 100
 
@@ -86,6 +87,10 @@ df["interest_range"] = pd.cut(df["interest_rate"],
 
 # ── 4. DESCRIPTIVE SUMMARY ───────────────────────────────────
 
+print ("\nDescriptive stats (clean):")
+print(df.describe())
+print("\nProfit by region:")
+print(df.groupby("region")["profit"].sum().sort_values(ascending=False))
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 
