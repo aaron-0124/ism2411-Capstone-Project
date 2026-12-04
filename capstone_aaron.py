@@ -36,7 +36,6 @@ print(df.describe())
 # Made the column names consistent so that they are easier to work with.
 df.columns = df.columns.str.lower().str.replace(" ", "_")
 
-
 # Changing missing data in regions to Unidentified.
 # Reason: So that we don't lose important info
 # by dropping the entire row because a value is missing.
@@ -46,13 +45,29 @@ df["region"] = df["region"].fillna("Unidentified")
 # Reason: Easier for analysis.
 df["application_date"] = pd.to_datetime(df["application_date"], errors="coerce", format="mixed")
 
-# Removing dollar signs and commas from loan_amounts to make it a float.
+# Removing dollar signs and commas from loan_amounts and profits to make it a float.
 # Reason: Better for calculations and analysis.
 df["loan_amount"] = df["loan_amount"].str.replace("$", "", regex=False)
 df["loan_amount"] = df["loan_amount"].str.replace(",", "", regex=False).astype(float)
 
+df["profit"] = df["profit"].str.replace("$", "", regex=False)
+df["profit"] = df["profit"].str.replace(",", "", regex=False).astype(float)
 
+# Remove 9999 from employees because its most likely a placeholder.
+df = df[df["employees"] != 9999]
 
+print(df.isnull().sum())
+
+# Keeping the missing credit scores so that a made up score doesn't my analysis.
+# Only use available credit scores when answering the second business question.
+
+# Fixing mispelling, capitalization, and formatting in the industry column.
+df["industry"] = df["industry"].str.strip().str.title()
+df["industry"] = df["industry"].replace({
+    "Resturants": "Restaurant",
+    "Restaurants": "Restaurant",
+    "Constrction": "Construction",
+})
 
 
 # ── 3. DERIVED COLUMNS ────────────────────────────────────────
