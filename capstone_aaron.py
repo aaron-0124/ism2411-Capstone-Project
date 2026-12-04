@@ -5,8 +5,8 @@ Date:
 
 Business Questions:
  1. Which industry has the highest average loan amount, and what is the average profit for that industry?
- 2. Does a business's credit score relate to its loan status?
- 3. Which region brings in the most profit for the bank?
+ 2. How does the interest rate of a relate to its default rate?
+ 3. Which region brings in the most total profit for the bank?
 
 AI Disclosure: AI used to look up pandas and matloblib syntax
 """
@@ -56,10 +56,8 @@ df["profit"] = df["profit"].str.replace(",", "", regex=False).astype(float)
 # Remove 9999 from employees because its most likely a placeholder.
 df = df[df["employees"] != 9999]
 
-print(df.isnull().sum())
-
-# Keeping the missing credit scores so that a made up score doesn't my analysis.
-# Only use available credit scores when answering the second business question.
+# Fill missing credit scores with the median credit.
+df["credit_score"] = df["credit_score"].fillna(df["credit_score"].median())
 
 # Fixing mispelling, capitalization, and formatting in the industry column.
 df["industry"] = df["industry"].str.strip().str.title()
@@ -73,7 +71,18 @@ df["industry"] = df["industry"].replace({
 df = df.drop_duplicates()
 
 # ── 3. DERIVED COLUMNS ────────────────────────────────────────
+# Calculate the profit margin as a percentage from the original loan amount.
+df["profit_percentage"] = (df["profit"] / df["loan_amount"]) * 100
 
+# Finding the loans that have defaulted to find the default rate.
+df["is_default"] = (df["loan_status"] == "Default").astype(int)
+
+# Grouping interest rates into ranges to compare the rate of defaulted loans.
+df["interest_range"] = pd.cut(df["interest_rate"], 
+    bins=[6, 9, 12, 15, 18], 
+    labels=["6-9%", "9-12%", "12-15%", "15-18%"], 
+    include_lowest=True
+)
 
 # ── 4. DESCRIPTIVE SUMMARY ───────────────────────────────────
 
