@@ -35,15 +35,25 @@ print(df.describe())
 
 # Made the column names consistent so that they are easier to work with.
 df.columns = df.columns.str.lower().str.replace(" ", "_")
-print(df.columns)
 
 
 # Changing missing data in regions to Unidentified.
 # Reason: So that we don't lose important info
 # by dropping the entire row because a value is missing.
 df["region"] = df["region"].fillna("Unidentified")
-print(df["region"].value_counts())
-print(df.isnull().sum())
+
+# Changing application dates into one consistent format.
+# Reason: Easier for analysis.
+df["application_date"] = pd.to_datetime(df["application_date"], errors="coerce", format="mixed")
+
+# Removing dollar signs and commas from loan_amounts to make it a float.
+# Reason: Better for calculations and analysis.
+df["loan_amount"] = df["loan_amount"].str.replace("$", "", regex=False)
+df["loan_amount"] = df["loan_amount"].str.replace(",", "", regex=False).astype(float)
+
+
+
+
 
 # ── 3. DERIVED COLUMNS ────────────────────────────────────────
 
