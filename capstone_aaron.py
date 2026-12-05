@@ -152,5 +152,25 @@ plt.show()
 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 
+# Which region brings in the most 
+# total profit for the bank?
+
+# Calculating the total profit by region.
+question3 = df.groupby("region")["profit"].sum().reset_index()
+question3 = question3.sort_values(by="profit", ascending=False)
+
+print ("\nBusiness Question 3:")
+print(question3.round(2))
+
+# Bar chart that shows how much each region contributed to the bank.
+plt.figure(figsize=(10, 5))
+plt.bar(question3["region"], question3["profit"], color="orange")
+plt.title("Total Profit by Region")
+plt.xlabel("Region")
+plt.ylabel("Total Profit ($)")
+plt.xticks(rotation=30, ha="right")
+plt.tight_layout()
+plt.savefig("charts/question3.png", dpi=150)
+plt.show()
 
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
