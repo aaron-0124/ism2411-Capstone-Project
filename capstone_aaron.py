@@ -125,8 +125,11 @@ plt.ylabel("Average Profit ($)")
 plt.xticks(rotation=30, ha="right")
 
 plt.tight_layout()
-plt.savefig("charts/question1.png", dpi=150)
+plt.savefig("charts/question1.png", dpi=150, bbox_inches="tight")
 plt.show()
+
+# Findings: Healthcare has the highest average loan amount of 
+# about $105367.42 and a profit rate average of $2410.85.
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
 
@@ -147,8 +150,11 @@ plt.title("Loan Default Rate by Interest Rate Range")
 plt.xlabel("Interest Rate Range (%)")
 plt.ylabel("Loan Default Rate (%)")
 plt.tight_layout()
-plt.savefig("charts/question2.png", dpi=150)
+plt.savefig("charts/question2.png", dpi=150, bbox_inches="tight")
 plt.show()
+
+# Finding: As the interest rate increase, the 
+# percentage of loans that default also increases.
 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 
@@ -170,7 +176,13 @@ plt.xlabel("Region")
 plt.ylabel("Total Profit ($)")
 plt.xticks(rotation=30, ha="right")
 plt.tight_layout()
-plt.savefig("charts/question3.png", dpi=150)
+plt.savefig("charts/question3.png", dpi=150, bbox_inches="tight")
 plt.show()
 
+# Findings: Tampa Bay brings in the most profit for the bank.
+
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
+
+df.to_csv("data/clean_data.csv", index=False)
+print("\nCapstone complete. Clean data saved to data/clean.data.csv")
+print(pd.read_csv("data/clean_data.csv").shape)
